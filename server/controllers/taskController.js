@@ -41,6 +41,17 @@ const createTask = async (req, res) => {
   const { title, description, status, assignedTo, dueDate } = req.body;
 
   try {
+    const selectedDate = new Date(dueDate);
+    const today = new Date();
+
+    today.setHours(0, 0, 0, 0);
+
+    if (selectedDate < today) {
+      return res.status(400).json({
+        message: 'Due date cannot be in the past',
+      });
+    }
+
     const task = await Task.create({
       title,
       description,
@@ -49,6 +60,11 @@ const createTask = async (req, res) => {
       dueDate,
       createdBy: req.user._id,
     });
+    if (assignedTo) {
+  console.log(
+    `[NOTIFICATION] Task "${title}" assigned to user ${assignedTo}`
+  );
+}
 
     res.status(201).json(task);
   } catch (error) {

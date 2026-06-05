@@ -44,13 +44,19 @@ const STATUS_CLASS = {
 const TasksTable = ({ tasks, onEdit, onRefresh }) => {
 
   const handleDelete = async (id) => {
-    try {
-      await deleteTask(id);
-      onRefresh();
-    } catch {
-      alert('Failed to delete task');
-    }
-  };
+  const confirmed = window.confirm(
+    'Are you sure you want to delete this task?'
+  );
+
+  if (!confirmed) return;
+
+  try {
+    await deleteTask(id);
+    onRefresh();
+  } catch {
+    alert('Failed to delete task');
+  }
+};
 
   if (tasks.length === 0) {
     return (
@@ -84,18 +90,43 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
               className="table-row table-row-animate"
               style={{ animationDelay: `${i * 0.05}s` }}>
 
-              {/* Title + description */}
-              <td className="table-td" style={{ maxWidth: '260px' }}>
-                <span className="block font-semibold truncate"
-                  style={{ color: '#E5E2E1', fontFamily: 'Inter, sans-serif', marginBottom: '2px' }}>
-                  {task.title || '—'}
-                </span>
-                {task.description && (
-                  <span className="block truncate" style={{ color: '#4B5563', fontSize: '12px', maxWidth: '240px' }}>
-                    {task.description}
-                  </span>
-                )}
-              </td>
+             {/* Title + description */}
+<td
+  className="table-td"
+  style={{
+    maxWidth: '260px',
+    overflowWrap: 'break-word',
+    wordBreak: 'break-word',
+  }}
+>
+  <span
+    className="block font-semibold"
+    style={{
+      color: '#E5E2E1',
+      fontFamily: 'Inter, sans-serif',
+      marginBottom: '2px',
+      overflowWrap: 'break-word',
+      wordBreak: 'break-word',
+    }}
+  >
+    {task.title || '—'}
+  </span>
+
+  {task.description && (
+    <span
+      className="block"
+      style={{
+        color: '#4B5563',
+        fontSize: '12px',
+        maxWidth: '240px',
+        overflowWrap: 'break-word',
+        wordBreak: 'break-word',
+      }}
+    >
+      {task.description}
+    </span>
+  )}
+</td>
 
               {/* Status badge */}
               <td className="table-td">
